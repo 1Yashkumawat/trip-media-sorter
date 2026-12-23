@@ -1,0 +1,53 @@
+# Default configuration for trip-media-sorter (100% offline local sorting)
+
+runtime:
+  python: python3
+  ffmpeg: ffmpeg
+  ffprobe: ffprobe
+  models_dir: ./models
+  known_faces_dir: ./known_faces
+  runs_dir: ./runs
+
+timezone: UTC
+
+# Hours before this (00:00..04:59) belong to the previous day's Night bucket.
+day_rollover_hour: 5
+
+# Hour ranges are [start_hour, end_hour) in local timezone; Night wraps midnight.
+time_buckets:
+  Morning: [5, 12]
+  Afternoon: [12, 17]
+  Evening: [17, 20]
+  Night: [20, 5]
+
+media_extensions:
+  photo: [".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".tif", ".tiff"]
+  video: [".mov", ".mp4", ".m4v", ".mkv", ".avi", ".3gp"]
+
+face:
+  detector_model: yoloface_8n.onnx
+  recognizer_model: arcface_w600k_r50.onnx
+  detector_size: 640
+  detector_score_threshold: 0.50
+  nms_iou_threshold: 0.40
+  min_face_size_px: 48
+  match_cosine_threshold: 0.42
+  cluster_cosine_distance: 0.45
+  cluster_min_samples: 3
+  video_sample_interval_sec: 1.5
+  video_max_samples: 20
+  video_min_frame_hits: 1
+  max_image_dim_for_detect: 1600
+  onnx_providers: ["CPUExecutionProvider"]
+
+sorting:
+  default_mode: symlink  # symlink | copy | tags-only
+  default_output_parent: ~/Pictures/SortedTrips
+  apply_finder_tags: true
+  tag_day_color: 4       # Finder Blue
+  tag_time_color: 5      # Finder Purple
+  tag_media_color: 6     # Finder Gray
+  tag_person_color: 2    # Finder Green
+  flag_possible_exports: true
+  group_only_min_people: 3
+  flat_person_folders: true  # True: Alice/, Bob/, Carol/, Group/, Other/ each with Photos/ & Videos/
