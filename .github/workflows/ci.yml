@@ -18,5 +18,5 @@ jobs:
         run: python -m compileall -q scripts tests
       - name: Unit tests (when optional deps available)
         run: |
-          pip install numpy pyyaml
+          pip install numpy pyyaml opencv-python-headless onnxruntime pillow scipy
           python -m unittest discover -s tests -v
